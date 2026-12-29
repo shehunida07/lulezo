@@ -1,0 +1,13 @@
+{
+  "name": "lulezo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Habit tracker where every habit is a flower that grows with your streak.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lulëzo – kopshti i zakoneve</title>
+<meta name="description" content="Gjurmues zakonesh ku çdo zakon është një lule që rritet me serinë e ditëve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top">
+ <a class="logo" href="#sot"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><g transform="translate(17 14)"><circle r="6" cy="-7" fill="#ffb3c7"/><circle r="6" cx="7" cy="-1" fill="#c9b6ff"/><circle r="6" cx="4" cy="7" fill="#9fe3c4"/><circle r="6" cx="-4" cy="7" fill="#a8d4ff"/><circle r="6" cx="-7" cy="-1" fill="#ffc8a2"/><circle r="4.5" fill="#ffe58a"/></g><path d="M17 23v9" stroke="#7cc9a2" stroke-width="3" stroke-linecap="round"/></svg>Lulëzo</a>
+ <nav class="nav" aria-label="Seksionet"><a href="#sot">Sot</a><a href="#java">Java</a><a href="#statistika">Statistika</a><a href="#zakonet">Zakonet</a></nav>
+</header>
+<section class="band sky" id="kopshti"><div class="wrap">
+ <div class="hero"><div><h1 id="hi">Kopshti yt i zakoneve</h1><p class="muted">Çdo zakon është një lule. Bëje sot dhe lulja rritet; mbaje disa ditë rresht dhe ajo lulëzon.</p></div>
+ <div class="chips" id="chips"></div></div>
+ <div class="garden" id="garden" aria-label="Kopshti me lulet e zakoneve"></div>
+</div></section>
+
+<section class="band" id="sot"><div class="wrap today">
+ <div class="box"><div class="ring"><svg id="ring" width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"></svg><div><h2 style="margin:0">Sot</h2><div class="muted" id="dateL"></div></div></div>
+  <ul class="hl" id="todayL"></ul>
+  <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="addB">+ Mbill një zakon</button></div>
+ </div>
+ <div class="box" style="background:linear-gradient(160deg,#fff 0%,#fff3f7 100%)"><h2>Reflektimi i ditës</h2><p class="muted small" style="margin:0">Si u ndjeve sot?</p>
+  <div class="moods" id="moods" role="group" aria-label="Humori"></div>
+  <label for="note" class="small" style="font-weight:800">Një gjë e mirë nga dita</label>
+  <textarea id="note" placeholder="P.sh. lexova 20 faqe dhe dola për shëtitje me një shok."></textarea>
+  <p class="small muted" id="noteS" role="status" style="margin:6px 0 0">Ruhet automatikisht.</p>
+ </div>
+</div></section>
+
+<section class="band" id="java" style="background:var(--lil2)"><div class="wrap">
+ <h2>Java jote</h2><p class="muted" style="margin-top:0">Ke harruar të shënosh dje? Kliko çdo ditë për ta ndryshuar. Ditët me vija nuk janë në planin e atij zakoni.</p>
+ <div class="box scroll"><table class="wk" id="wk"></table></div>
+</div></section>
+
+<section class="band" id="statistika"><div class="wrap">
+ <h2>Si po rritet kopshti</h2>
+ <div class="stats" id="stats"></div>
+ <div class="today" style="margin-top:24px">
+  <div class="box"><h3>12 javët e fundit</h3><p class="small muted" style="margin-top:0">Sa më e errët lulja e lejlasë, aq më shumë zakone u bënë atë ditë.</p><div class="heat" id="heat"></div>
+   <div class="legend">Pak <i style="background:#f4eef6"></i><i style="background:#e4d9ff"></i><i style="background:#c9b6ff"></i><i style="background:#a68cf5"></i> Shumë</div></div>
+  <div class="box"><h3>30 ditët e fundit, sipas zakonit</h3><div class="bars" id="bars"></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="zakonet" style="background:linear-gradient(180deg,var(--bg),#fff2ea)"><div class="wrap">
+ <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px"><div><h2 style="margin:0">Zakonet e tua</h2><p class="muted" style="margin:0" id="sampleNote"></p></div><button class="btn" id="addB2">+ Mbill një zakon</button></div>
+ <div class="hg" id="hg"></div>
+</div></section>
+<footer class="band"><div class="wrap"><div><b style="color:var(--ink);font-family:Fredoka;font-size:18px">Lulëzo</b> — pak çdo ditë, shumë me kohë.<br><span id="sync">Të dhënat ruhen në këtë shfletues.</span></div><div>Ndërtuar me kujdes · 2026</div></div></footer>
+
+<dialog id="dlg"><form method="dialog" id="hf">
+ <h2 id="dlgT">Mbill një zakon</h2>
+ <div class="f"><label for="hName">Emri i zakonit</label><input id="hName" maxlength="40" required placeholder="P.sh. Lexo 20 faqe"></div>
+ <div class="f"><span>Ngjyra e lules</span><div class="sw" id="sw"></div></div>
+ <div class="f"><span>Ditët</span><div class="dd" id="dd"></div></div>
+ <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn soft" id="cancel">Anulo</button><button class="btn" id="saveH">Ruaj</button></div>
+</form></dialog>
+<div id="toastBox"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
