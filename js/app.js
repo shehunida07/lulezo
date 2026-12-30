@@ -12,9 +12,7 @@ const seed=()=>{const S={habits:[{id:'h1',name:'Lexo 20 faqe',color:COL[5],days:
  for(let i=1;i<84;i++){const d=back(i),k=key(d);S.log[k]={};for(const h of S.habits)if(h.days.includes(dIdx(d))&&(i<6&&h.id!=='h5'||rnd()<rate[h.id]))S.log[k][h.id]=1}
  S.log[key(back(0))]={h1:1};return S};
 let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(!S||!S.habits)S=seed();
-let dbRef=null,busy=false,again=false,t0=0;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(t0);t0=setTimeout(push,800)}
-async function push(){if(!dbRef)return;if(busy){again=true;return}busy=true;try{await dbRef.set(JSON.parse(JSON.stringify(S)))}catch(e){if(e&&e.code==='invalid_argument'){dbRef=null;$('#sync').textContent='Të dhënat ruhen në këtë shfletues.'}}busy=false;if(again){again=false;push()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 const done=(h,d)=>!!(S.log[key(d)]||{})[h.id];
 const sched=(h,d)=>h.days.includes(dIdx(d));
@@ -106,10 +104,4 @@ document.addEventListener('click',e=>{
  const dl=e.target.closest('[data-d]');if(dl){const i=S.habits.findIndex(h=>h.id===dl.dataset.d),h=S.habits[i];S.habits.splice(i,1);save();all();toast(`“${h.name}” u fshi`,()=>{S.habits.splice(i,0,h);save();all()})}});
 let nt=0;$('#note').addEventListener('input',()=>{clearTimeout(nt);$('#noteS').textContent='Duke shkruar…';nt=setTimeout(()=>{const k=key(back(0));S.notes[k]=Object.assign({},S.notes[k],{text:$('#note').value.slice(0,2000)});save();$('#noteS').textContent='U ruajt.'},600)});
 all();
-
-/* ---------- account sync ---------- */
-(async()=>{try{if(!window.claude||!claude.use)return;const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;
- const ref=db.doc('data/users/'+id+'/garden');const to=setTimeout(()=>{$('#sync').textContent='Llogaria nuk u arrit ende — të dhënat ruhen në këtë shfletues.'},10000);
- const snap=await ref.get();clearTimeout(to);if(snap.exists){const r=snap.data();if(r&&r.habits&&!(r.sample&&!S.sample)){S=JSON.parse(JSON.stringify(r));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}all()}}
- dbRef=ref;$('#sync').textContent='Kopshti ruhet në llogarinë tënde dhe të ndjek në çdo pajisje.';if(!snap.exists||S.sample===false)push()}catch(e){}})();
 }

@@ -53,7 +53,7 @@ Data is kept in one browser, so clearing its site data also clears the garden. T
 
 ## My role
 
-I directed the concept and the product. The interface, illustrations and code were built with AI assistance (Claude).
+I directed the concept and the product.
 
 ---
 
